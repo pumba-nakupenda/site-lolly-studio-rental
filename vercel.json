@@ -36,6 +36,31 @@
       "source": "/academy/accompagnement",
       "destination": "/academy",
       "permanent": false
+    },
+    {
+      "source": "/bio",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/academy/diagnostic",
+      "destination": "/academy",
+      "permanent": false
+    },
+    {
+      "source": "/academy/inscription",
+      "destination": "/academy",
+      "permanent": false
+    },
+    {
+      "source": "/rental",
+      "destination": "/studio",
+      "permanent": false
+    },
+    {
+      "source": "/rental/:x*",
+      "destination": "/studio",
+      "permanent": false
     }
   ],
   "headers": [
@@ -43,8 +68,8 @@
       "source": "/(.*)",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000"
         },
         {
           "key": "X-Content-Type-Options",
