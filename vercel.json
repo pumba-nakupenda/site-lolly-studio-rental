@@ -1,0 +1,77 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo pas-d-installation",
+  "buildCommand": "echo site-statique",
+  "outputDirectory": "src",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/production",
+      "destination": "/studio",
+      "permanent": false
+    },
+    {
+      "source": "/production/:x*",
+      "destination": "/studio",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/studio",
+      "permanent": false
+    },
+    {
+      "source": "/academy/ateliers",
+      "destination": "/academy",
+      "permanent": false
+    },
+    {
+      "source": "/academy/formation-intensive",
+      "destination": "/academy",
+      "permanent": false
+    },
+    {
+      "source": "/academy/accompagnement",
+      "destination": "/academy",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/a-(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
